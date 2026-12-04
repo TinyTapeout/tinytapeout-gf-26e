@@ -1,0 +1,52 @@
+533. Printing statistics.
+
+=== tt_um_sherlock_rv32e ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5392        - wires
+     5427        - wire bits
+      781        - public wires
+      816        - public wire bits
+        8        - ports
+       43        - port bits
+     5408 1.51E+05 cells
+      148  2.6E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       27  592.704   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       14  338.061   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       96 2.11E+03   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      314 5.51E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+      106 2.56E+03   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        5  153.664   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+      171 3.38E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+       11  144.883   gf180mcu_fd_sc_mcu7t5v0__buf_1
+      280 2.46E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      786    5E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+      723 2.38E+04   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+      255 1.79E+04   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+      870  9549.12   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+      154 2.37E+03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       21  414.893   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+      355 4.68E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       61 1.07E+03   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       25    548.8   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+       78 1.71E+03   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+      433  7.6E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+       21   553.19   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__oai222_1
+       72 1.58E+03   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       37  893.446   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        9  237.082   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       91  1.6E+03   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       12  263.424   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       10  263.424   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        4   35.123   gf180mcu_fd_sc_mcu7t5v0__tiel
+       31  884.666   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        1   52.685   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+      170 4.48E+03   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       16  807.834   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\tt_um_sherlock_rv32e': 151227.328000
+     of which used for sequential elements: 50037.388800 (33.09%)
+
