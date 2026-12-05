@@ -1,0 +1,48 @@
+140. Printing statistics.
+
+=== tt_um_calendario_perpetuo ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      283        - wires
+      318        - wire bits
+       59        - public wires
+       94        - public wire bits
+        8        - ports
+       43        - port bits
+      299 7.06E+03 cells
+       15  263.424   gf180mcu_fd_sc_mcu7t5v0__and2_1
+        4   87.808   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        8  175.616   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+       24  421.478   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+        5  120.736   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        9  177.811   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        6   79.027   gf180mcu_fd_sc_mcu7t5v0__buf_1
+       31  272.205   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+       45 2.86E+03   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+        1   32.928   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+        1   70.246   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+       29  318.304   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       11   169.03   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+        3    59.27   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+       23  302.938   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+        5   87.808   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+        3   65.856   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+       13  285.376   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+       22  386.355   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        1   26.342   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        1   21.952   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+        5  120.736   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        2   52.685   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        7  122.931   gf180mcu_fd_sc_mcu7t5v0__or2_1
+        4   87.808   gf180mcu_fd_sc_mcu7t5v0__or3_1
+        3   79.027   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        8   70.246   gf180mcu_fd_sc_mcu7t5v0__tieh
+        2   17.562   gf180mcu_fd_sc_mcu7t5v0__tiel
+        2   57.075   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        6  158.054   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+
+   Chip area for module '\tt_um_calendario_perpetuo': 7055.372800
+     of which used for sequential elements: 2864.736000 (40.60%)
+
