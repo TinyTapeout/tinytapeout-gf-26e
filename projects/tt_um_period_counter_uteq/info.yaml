@@ -1,0 +1,55 @@
+# Tiny Tapeout project information
+project:
+  title:        "UTEQ Digital Frequency and Period Counter"
+  author:       "Delia Maria Hurtado Castaneda, Ruben Velazquez Hernandez"
+  discord:      ""
+  description:  "UTEQ 12-bit digital period counter with CDC synchronization, valid flag and overflow detection."
+  language:     "Verilog"
+  clock_hz:     10000000
+
+  # Physical area: one GF180MCU tile
+  tiles: "1x1"
+
+  # Top-level Tiny Tapeout module
+  top_module: "tt_um_period_counter_uteq"
+
+  # RTL source files
+  source_files:
+    - "project.v"
+    - "synchronizer.v"
+    - "period_counter.v"
+
+# Project pinout
+pinout:
+  # Dedicated inputs
+  ui[0]: "SIGNAL_IN"
+  ui[1]: ""
+  ui[2]: ""
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+
+  # Dedicated outputs
+  uo[0]: "PERIOD_0"
+  uo[1]: "PERIOD_1"
+  uo[2]: "PERIOD_2"
+  uo[3]: "PERIOD_3"
+  uo[4]: "PERIOD_4"
+  uo[5]: "PERIOD_5"
+  uo[6]: "PERIOD_6"
+  uo[7]: "PERIOD_7"
+
+  # Bidirectional pins configured as outputs
+  uio[0]: "PERIOD_8"
+  uio[1]: "PERIOD_9"
+  uio[2]: "PERIOD_10"
+  uio[3]: "PERIOD_11"
+  uio[4]: "VALID"
+  uio[5]: "OVERFLOW"
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
