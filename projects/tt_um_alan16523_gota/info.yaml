@@ -1,0 +1,56 @@
+# Tiny Tapeout project information
+project:
+  title:        "Gota: water-leak flag for a pulse-output water meter"
+  author:       "Equipo UTCJ - IEEE Open Silicon Bootcamp 2026"
+  discord:      ""
+  description:  "Counts how many of the last 96 quarter-hours had water flow and flags intermittent (50+) and continuous (96) leaks"
+  language:     "Verilog"
+  clock_hz:     32768
+
+  # How many tiles your design occupies? A single tile is about 340x160 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 3x4 or 4x4
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_alan16523_gota"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "PULSE: water meter pulse"
+  ui[1]: "CLEAR: hold 1 s to clear the window and the shut-off order"
+  ui[2]: "DEMO: 1 = intervals of 1 s instead of 15 min"
+  ui[3]: "UNITS: show the units digit of the count"
+  ui[4]: "RAW: show the tens digit instead of the letters"
+  ui[5]: "SHUT_EN: allow the shut-off order"
+  ui[6]: ""
+  ui[7]: ""
+
+  # Outputs
+  uo[0]: "SEG_A"
+  uo[1]: "SEG_B"
+  uo[2]: "SEG_C"
+  uo[3]: "SEG_D"
+  uo[4]: "SEG_E"
+  uo[5]: "SEG_F"
+  uo[6]: "SEG_G"
+  uo[7]: "DP (flow seen in the current interval)"
+
+  # Bidirectional pins
+  uio[0]: "PULSE_DB (out): debounced pulse"
+  uio[1]: "WARN (out): intermittent leak, 50 to 95 wet intervals"
+  uio[2]: "LEAK (out): continuous leak, 96 wet intervals"
+  uio[3]: "CLOSE (out): latched shut-off order"
+  uio[4]: "TICK (out): toggles every time an interval is recorded"
+  uio[5]: "WIN_VALID (out): window bits are being sent"
+  uio[6]: "WIN_DATA (out): window bit, oldest first"
+  uio[7]: "HEARTBEAT (out): 1 Hz"
+
+# Do not change!
+yaml_version: 6
