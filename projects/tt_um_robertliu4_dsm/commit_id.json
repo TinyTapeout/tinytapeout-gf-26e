@@ -1,0 +1,9 @@
+{
+  "app": "custom_gds action",
+  "repo": "https://github.com/robertliu4/501-delta-sigma-adc-tapeout",
+  "commit": "cb861e42a2bdfe467112f6a23ec2f4d6c83469ac",
+  "workflow_url": "https://github.com/robertliu4/501-delta-sigma-adc-tapeout/actions/runs/47501074169",
+  "project_id": 7327,
+  "sort_id": 1796460824673,
+  "analog": true
+}
