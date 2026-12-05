@@ -1,0 +1,70 @@
+# Tiny Tapeout project information
+project:
+  title:        "Viterbi Decoder"      # Project title
+  author:       "Ashvin Verma"      # Your name
+  discord:      "ashverma"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "K=7 (171/133) Viterbi decoder, 64 states, traceback 32, raw-symbol and byte-batch modes; plus a CCSDS transmitter: sync marker, randomizer, RS(255,223), punctured conv code"      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     14285714       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "2x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_ashvin_viterbi"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "project.v"
+    - "viterbi_core.v"
+    - "branch_metric.v"
+    - "expected_bits.v"
+    - "ham2.v"
+    - "ham3.v"
+    - "acs_core.v"
+    - "pm_shift.v"
+    - "survivor_latch.v"
+    - "traceback_v2.v"
+    - "sym_unpacker_4x.v"
+    - "sym_unpacker_2x3.v"
+    - "bit_packer_8x.v"
+    - "conv_encoder.v"
+    - "ccsds_tx.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "M0:rx_sym_valid / M1:byte_valid / TX:byte_valid"
+  ui[1]: "M0:rx_sym[0] / TX:first byte of frame"
+  ui[2]: "M0:rx_sym[1] / TX:randomizer on"
+  ui[3]: "force_state0 (decoder) / RS(255,223) enable (TX)"
+  ui[4]: "M1:read_ack / TX:sym_ready"
+  ui[5]: "M1:read_en (uio drives output byte) / TX: conv bypass"
+  ui[6]: "TX: CCSDS transmitter on (decoder in reset until 2 clocks after it falls)"
+  ui[7]: "mode_sel (0=raw, 1=byte batch)"
+
+  # Outputs
+  uo[0]: "M0:dec_bit_valid / M1,TX:byte_in_ready"
+  uo[1]: "M0:dec_bit / M1:byte_out_valid / TX:sym_valid"
+  uo[2]: "rx_sym_ready / TX:C2 (G2)"
+  uo[3]: "M1:busy / TX:C1 (G1), or the single symbol"
+  uo[4]: "M1:done / TX:first symbol of ASM"
+  uo[5]: "TX: single symbol (punctured)"
+  uo[6]: ""
+  uo[7]: ""
+
+  # Bidirectional pins
+  uio[0]: "M1:data_io[0] / TX: data[0], rate code[0] while TX off"
+  uio[1]: "M1:data_io[1] / TX: data[1], rate code[1] while TX off"
+  uio[2]: "M1:data_io[2] / TX: data[2], rate code[2] while TX off"
+  uio[3]: "M1:data_io[3]"
+  uio[4]: "M1:data_io[4]"
+  uio[5]: "M1:data_io[5]"
+  uio[6]: "M1:data_io[6]"
+  uio[7]: "M1:data_io[7]"
+
+# Do not change!
+yaml_version: 6
