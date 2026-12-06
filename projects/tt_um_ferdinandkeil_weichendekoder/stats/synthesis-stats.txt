@@ -1,0 +1,53 @@
+139. Printing statistics.
+
+=== tt_um_ferdinandkeil_weichendekoder ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2600        - wires
+     2635        - wire bits
+      433        - public wires
+      468        - public wire bits
+        8        - ports
+       43        - port bits
+     2616 6.45E+04 cells
+       64 1.12E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       32  702.464   gf180mcu_fd_sc_mcu7t5v0__and3_1
+       21  507.091   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       27  592.704   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      144  2528.87   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       19  458.797   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        1   30.733   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       45  889.056   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+        8   105.37   gf180mcu_fd_sc_mcu7t5v0__buf_1
+      558  4.9E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      352 2.63E+04   gf180mcu_fd_sc_mcu7t5v0__dffrnq_1
+       33 2.61E+03   gf180mcu_fd_sc_mcu7t5v0__dffsnq_1
+       87 2.86E+03   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+      298 3.27E+03   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       75  1152.48   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       37  731.002   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+      221 2.91E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       81  1422.49   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+       29  636.608   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+       24  526.848   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+      160 2.81E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+        6  158.054   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+        2   65.856   gf180mcu_fd_sc_mcu7t5v0__oai222_1
+       25    548.8   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       31  748.563   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+       30  790.272   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+       26  456.602   gf180mcu_fd_sc_mcu7t5v0__or2_1
+       15   329.28   gf180mcu_fd_sc_mcu7t5v0__or3_1
+       10  263.424   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        4   35.123   gf180mcu_fd_sc_mcu7t5v0__tieh
+       10   87.808   gf180mcu_fd_sc_mcu7t5v0__tiel
+       34  970.278   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+        2   105.37   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+       99 2.61E+03   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+        6  302.938   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\tt_um_ferdinandkeil_weichendekoder': 64514.732800
+     of which used for sequential elements: 28880.051200 (44.77%)
+
