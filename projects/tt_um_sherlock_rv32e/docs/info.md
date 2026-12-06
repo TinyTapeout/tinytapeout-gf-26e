@@ -1,20 +1,42 @@
 ## How it works
 
-The multicycle RV32E core starts at address zero and accesses a 64 KiB
-external SPI RAM for instructions, stack and data. Memory-mapped registers
-provide UART TX, eight GPIO inputs, eight GPIO outputs and a cycle counter.
-The system clock target is 4 MHz. UART TX uses 115200 baud, 8N1.
+This revision targets the Tiny Tapeout QSPI Pmod. The multicycle RV32E
+executes directly from the W25Q128JV Flash. The first APS6404L PSRAM provides
+stack and writable data. The second PSRAM remains deselected. An 8-byte instruction buffer holds one
+aligned pair of 32-bit Flash instructions. Flash data loads bypass it. The PSRAM controller
+merges consecutive enabled bytes within each CPU write into one transaction.
+
+UART RX is on `ui[3]` and TX is on `uo[4]`, both at 115200 baud (8N1).
+The SDK can use the following additional registers:
+
+| Address | Operation |
+|---|---|
+| `0x10000008` | Read and consume the oldest UART RX byte. Poll status before reading. |
+| `0x1000000c` | UART status: bit 0 available, bit 1 overrun. Write bit 1 as a word to clear overrun. |
+| `0x10000020` | Read the free-running 32-bit cycle counter. At 8 MHz, 8000 cycles equal 1 ms. |
+
+Run `make peripheral-test` for the UART FIFO and cycle counter regression.
+
+At an 8 MHz project clock the controller supplies 4 MHz SCK. Flash reads use
+6Bh (1-1-4) with eight dummy clocks. PSRAM uses EBh and 38h (1-4-4), retaining
+SPI command mode. A startup delay of 256 us precedes PSRAM reset-enable
+and reset (66h, 99h). Flash must have QE enabled as on the official Pmod.
+The SDK copies initialized data from Flash to PSRAM and clears BSS at boot.
 
 ## How to test
 
-Hold reset low while the external host configures the SRAM for sequential
-access and loads the SDK self-test binary starting at address zero. Release
-the host's SPI output drivers before releasing reset. Clock the ASIC at
-4 MHz and monitor UART_TX for the self-test result. HALTED asserts when
-execution stops. FAULT asserts for any nonzero stop reason, including the
-self-test firmware's terminating EBREAK.
+Compile with `make build/selftest.hex`, producing `build/selftest.bin`.
+Program and verify this binary at offset zero of the Pmod Flash using the
+Tiny Tapeout QSPI flashing guide. Release the programming host's BIDIR
+drivers before enabling the project. Set the project clock to 8 MHz and
+reset the ASIC. At the next power cycle the Flash image is retained.
+
+Monitor `uo[4]` at 115200 baud, 8N1 for `RV32E SELFTEST PASS`.
+The firmware finishes with EBREAK, raising HALTED on `uo[5]` and the
+nonzero stop-reason flag on `uo[6]`.
+Use `make test alu-test` to run the functional simulations.
 
 ## External hardware
 
-A 23LC512-compatible SPI RAM, a pull-up on its chip select, a host that can
-load the RAM while holding ASIC reset low, and a UART receiver or logic analyzer.
+Tiny Tapeout QSPI Pmod, connected to BIDIR. Connect a 3.3 V logic UART
+receiver to `uo[4]`, or use the supported onboard UART bridge.
