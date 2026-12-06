@@ -1,0 +1,42 @@
+{
+  "project": {
+    "title": "Sparse/Dense Row Matvec",
+    "author": "Yaman Masad",
+    "discord": "",
+    "description": "INT8 sparse/dense matvec with exact activation-zero skipping and saturated INT16 row results.",
+    "language": "Verilog",
+    "clock_hz": 10000000,
+    "tiles": "1x1",
+    "top_module": "tt_um_project12_row_stream",
+    "source_files": [
+      "project.v"
+    ]
+  },
+  "pinout": {
+    "ui[0]": "Valid",
+    "ui[1]": "Sample-clear / counter select 0",
+    "ui[2]": "Counter select 1",
+    "ui[3]": "Unused",
+    "ui[4]": "Result high-byte select",
+    "ui[5]": "Opcode 0",
+    "ui[6]": "Opcode 1",
+    "ui[7]": "Opcode 2",
+    "uo[0]": "Ready",
+    "uo[1]": "Matrix busy",
+    "uo[2]": "Matrix done",
+    "uo[3]": "Error",
+    "uo[4]": "Sparse selected",
+    "uo[5]": "Configuration complete",
+    "uo[6]": "Row result valid",
+    "uo[7]": "Sample error",
+    "uio[0]": "Bidirectional data 0",
+    "uio[1]": "Bidirectional data 1",
+    "uio[2]": "Bidirectional data 2",
+    "uio[3]": "Bidirectional data 3",
+    "uio[4]": "Bidirectional data 4",
+    "uio[5]": "Bidirectional data 5",
+    "uio[6]": "Bidirectional data 6",
+    "uio[7]": "Bidirectional data 7"
+  },
+  "yaml_version": 6
+}
