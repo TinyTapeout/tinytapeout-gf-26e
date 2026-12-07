@@ -1,0 +1,52 @@
+155. Printing statistics.
+
+=== tt_um_KVE ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     2917        - wires
+     2952        - wire bits
+      363        - public wires
+      398        - public wire bits
+        8        - ports
+       43        - port bits
+     2933 6.81E+04 cells
+       65 1.14E+03   gf180mcu_fd_sc_mcu7t5v0__and2_1
+       25    548.8   gf180mcu_fd_sc_mcu7t5v0__and3_1
+        8  193.178   gf180mcu_fd_sc_mcu7t5v0__and4_1
+       19  417.088   gf180mcu_fd_sc_mcu7t5v0__aoi211_1
+      291 5.11E+03   gf180mcu_fd_sc_mcu7t5v0__aoi21_1
+       58  1.4E+03   gf180mcu_fd_sc_mcu7t5v0__aoi221_1
+        5  153.664   gf180mcu_fd_sc_mcu7t5v0__aoi222_1
+       56 1.11E+03   gf180mcu_fd_sc_mcu7t5v0__aoi22_1
+       12  158.054   gf180mcu_fd_sc_mcu7t5v0__buf_1
+      247 2.17E+03   gf180mcu_fd_sc_mcu7t5v0__clkinv_1
+      357 2.27E+04   gf180mcu_fd_sc_mcu7t5v0__dffq_1
+       20   658.56   gf180mcu_fd_sc_mcu7t5v0__mux2_2
+       11   772.71   gf180mcu_fd_sc_mcu7t5v0__mux4_1
+      433 4.75E+03   gf180mcu_fd_sc_mcu7t5v0__nand2_1
+       48  737.587   gf180mcu_fd_sc_mcu7t5v0__nand3_1
+       12  237.082   gf180mcu_fd_sc_mcu7t5v0__nand4_1
+      293 3.86E+03   gf180mcu_fd_sc_mcu7t5v0__nor2_1
+       32  561.971   gf180mcu_fd_sc_mcu7t5v0__nor3_1
+        6  131.712   gf180mcu_fd_sc_mcu7t5v0__nor4_1
+      143 3.14E+03   gf180mcu_fd_sc_mcu7t5v0__oai211_1
+      383 6.73E+03   gf180mcu_fd_sc_mcu7t5v0__oai21_1
+       43 1.13E+03   gf180mcu_fd_sc_mcu7t5v0__oai221_1
+       18  395.136   gf180mcu_fd_sc_mcu7t5v0__oai22_1
+       11  265.619   gf180mcu_fd_sc_mcu7t5v0__oai31_1
+        7  184.397   gf180mcu_fd_sc_mcu7t5v0__oai32_1
+        8  263.424   gf180mcu_fd_sc_mcu7t5v0__oai33_1
+       53  930.765   gf180mcu_fd_sc_mcu7t5v0__or2_1
+        7  153.664   gf180mcu_fd_sc_mcu7t5v0__or3_1
+        3   79.027   gf180mcu_fd_sc_mcu7t5v0__or4_1
+        1    8.781   gf180mcu_fd_sc_mcu7t5v0__tiel
+       46  1312.73   gf180mcu_fd_sc_mcu7t5v0__xnor2_1
+       10  526.848   gf180mcu_fd_sc_mcu7t5v0__xnor3_1
+      168 4.43E+03   gf180mcu_fd_sc_mcu7t5v0__xor2_1
+       34 1.72E+03   gf180mcu_fd_sc_mcu7t5v0__xor3_1
+
+   Chip area for module '\tt_um_KVE': 68097.299200
+     of which used for sequential elements: 22726.905600 (33.37%)
+
