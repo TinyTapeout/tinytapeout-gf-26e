@@ -18,3 +18,10 @@ tt:
         11: 3721500
   huge_modules:
     mux_id: []
+  logo:
+    tt_logo_corner_tr: null
+    tt_logo_corner_ieee:
+      width: 220000
+      height: 220000
+      x: { anchor: 'die.right', align: 'right', offset: -26000 }
+      y: { anchor: 'die.top', align: 'top', offset: -26000 }
