@@ -8,6 +8,10 @@ aligned Flash code without re-fetching either line. Flash data loads bypass it. 
 merges consecutive enabled bytes within each CPU write into one transaction.
 
 UART RX is on `ui[3]` and TX is on `uo[4]`, both at 115200 baud (8N1).
+For normal firmware operation, keep `ui[0]` low.
+The `ena` input is an asynchronous device-enable control. The host must
+enable the design before releasing the active-low reset. The custom timing
+constraints exclude `ena` and `rst_n` from synchronous path analysis.
 The SDK can use the following additional registers:
 
 | Address | Operation |
@@ -33,6 +37,34 @@ The core exposes a compact machine-mode trap interface:
 The test ROM uses timer interrupts and `ecall` to switch between two stacks
 and task PCs. Run `make irq-test` to exercise timer delivery, UART interrupt
 delivery, context switching, and `mret`.
+
+## Debug access
+
+The design provides a nonintrusive debug path without JTAG.
+
+`ui[0]` is `HALT_REQUEST`. After two synchronization clocks, holding it high
+pauses the core at the next `DECODE` boundary, after the current memory
+transaction has completed. `PC`, instruction and memory address remain stable.
+Releasing `ui[0]` resumes from the same `PC`.
+
+Fatal synchronous faults enter HALT and trigger a one-shot 16-byte UART packet
+after any preceding application UART byte has completed:
+
+| Byte | Value |
+|---|---|
+| 0 | `A5` |
+| 1 | `5A` |
+| 2 | packet version `01` |
+| 3 | fault code |
+| 4-6 | `PC[23:0]`, little endian |
+| 7-10 | instruction, little endian |
+| 11-13 | last memory address, little endian |
+| 14 | core state, HALT is 4 |
+| 15 | XOR of bytes 0-14 |
+
+Intentional BREAKPOINT termination, fault code 5, does not emit the binary
+packet. The packet logic directly observes the state already held in the core.
+It does not add a second PC or instruction capture register.
 
 At an 8 MHz project clock the controller supplies 4 MHz SCK. Flash reads use
 EBh (1-4-4) with mode byte FFh and four dummy clocks. PSRAM uses EBh and 38h (1-4-4), retaining

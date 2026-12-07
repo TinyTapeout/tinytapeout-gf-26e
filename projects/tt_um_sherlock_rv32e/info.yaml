@@ -2,7 +2,7 @@ project:
   title: "Rivulet RV32E MCU"
   author: "Hu Yaozhong"
   discord: ""
-  description: "A QSPI-native RV32E MCU with Flash boot, PSRAM, instruction caching, UART, GPIO, machine traps and a bare-metal SDK"
+  description: "A QSPI-native RV32E MCU with Flash boot, PSRAM, instruction caching, UART, GPIO, machine traps, debug halt and post-mortem diagnostics"
   language: "Verilog"
   clock_hz: 8000000
   tiles: "3x2"
@@ -11,11 +11,12 @@ project:
     - "tt_um_sherlock_rv32e.v"
     - "rv32e_mcu.v"
     - "rv32e_core.v"
+    - "debug_uart_packet.v"
     - "qspi_memory.v"
     - "uart_tx.sv"
     - "uart_rx.sv"
 pinout:
-  ui[0]: "GPIO_IN0"
+  ui[0]: "GPIO_IN0 / HALT_REQUEST"
   uo[0]: "GPIO_OUT0"
   uio[0]: "FLASH_CS_N"
   ui[1]: "GPIO_IN1"
